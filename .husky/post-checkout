@@ -1,0 +1,13 @@
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+# Whitelist main, master, dev, staging + standard prefixes + internal Git states (HEAD)
+valid_pattern="^(main|master|dev|staging|feat\/|feature\/|fix\/|hotfix\/|refactor\/|docs\/|chore\/|test\/|perf\/|ci\/|HEAD)"
+
+# Check if this is a branch switch (flag 1)
+if [ "$3" = "1" ]; then
+  if ! echo "$current_branch" | grep -Eq "$valid_pattern"; then
+    echo "\n\033[1;31m❌ Error: Non-standard branch name: '$current_branch'\033[0m"
+    echo "\033[0;31mYou must use a valid branch type (e.g., feat/my-feature, fix/bug-fix).\033[0m\n"
+    echo "\033[0;33mAllowed types: feat/, feature/, fix/, hotfix/, refactor/, docs/, chore/, test/, perf/, ci/\033[0m\n"
+    exit 1
+  fi
+fi

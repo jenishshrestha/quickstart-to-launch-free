@@ -1,0 +1,18 @@
+echo "🔍 Validating branch name..."
+current_branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Block pushes from main/master/dev directly. Only allow feat/fix/refactor/etc.
+valid_pattern="^(feat\/|feature\/|fix\/|hotfix\/|refactor\/|docs\/|chore\/|test\/|perf\/|ci\/|HEAD)"
+
+if ! echo "$current_branch" | grep -Eq "$valid_pattern"; then
+  echo "\n\033[1;31m❌ Error: You are trying to push from '$current_branch'\033[0m"
+  echo "\033[0;31mYou must use a valid branch type (e.g., feat/my-feature, fix/bug-fix).\033[0m\n"
+  echo "\033[0;33mAllowed types: feat/, feature/, fix/, hotfix/, refactor/, docs/, chore/, test/, perf/, ci/\033[0m\n"
+  exit 1
+fi
+
+echo "🧪 Running Tests..."
+bun test
+
+echo "🏗️ Running Production Build (The Ultimate Sentinel)..."
+bun run build

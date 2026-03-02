@@ -1,0 +1,23 @@
+# ============================================================
+# Docker Compose — QuickStart Free
+#
+# Usage:
+#   Start:   docker compose up -d
+#   Stop:    docker compose down
+#   Rebuild: docker compose build
+#   Logs:    docker compose logs -f
+# ============================================================
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quickstart-free
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    restart: always

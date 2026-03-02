@@ -1,0 +1,33 @@
+# Dependencies & Build Output
+node_modules
+.next
+
+# Version Control
+.git
+.gitignore
+.gitmessage
+
+# OS Files
+.DS_Store
+*.log
+
+# Environment (injected via docker-compose env_file)
+.env
+.env.local
+.env.*.local
+
+# Docker Files (prevent recursive copy)
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Dev Tools & Docs
+.husky
+.agent
+.github
+README.md
+docs
+tests
+biome.json
+commitlint.config.js
+tsconfig.tsbuildinfo
